@@ -1,0 +1,541 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --orange:#FF6000;--cyan:#00bfff;
+  --bg:#f8f5ee;--surface:#ffffff;
+  --text:#111110;--text-sec:#4a4a42;--text-ter:#7a7a70;
+  --line:rgba(10,10,8,0.1);--line-strong:rgba(10,10,8,0.18);
+  --orange-bg:rgba(255,96,0,0.07);--cyan-bg:rgba(0,191,255,0.09);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0e0e0c;--surface:#1a1a16;
+    --text:#f0ece0;--text-sec:#b8b4a4;--text-ter:#7a7a6a;
+    --line:rgba(240,236,224,0.08);--line-strong:rgba(240,236,224,0.15);
+    --orange-bg:rgba(255,96,0,0.13);--cyan-bg:rgba(0,191,255,0.1);
+  }
+}
+
+.w{font-family:'Barlow',sans-serif;color:var(--text);background:var(--bg);width:100%;max-width:1100px;margin:0 auto;padding:0 2rem 4rem;}
+
+/* MASTHEAD */
+.masthead{border-top:4px solid var(--orange);padding:2.5rem 0 2rem;}
+.tag-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:.75rem;}
+.masthead h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(52px,7vw,96px);font-weight:900;line-height:.9;letter-spacing:-.025em;text-transform:uppercase;color:var(--text);margin-bottom:1.25rem;}
+.masthead h1 em{color:var(--orange);font-style:normal;}
+.masthead-sub{font-size:clamp(14px,1.4vw,17px);font-weight:400;color:var(--text-sec);line-height:1.65;max-width:620px;border-left:3px solid var(--orange);padding-left:1.1rem;}
+
+/* LAYOUT UTILS */
+.divider{height:1px;background:var(--line-strong);margin:2.5rem 0;}
+.sec-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text-ter);margin-bottom:1.5rem;display:flex;align-items:center;gap:12px;}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--line);}
+
+/* STAT GRID — 4 cols desktop, 2 tablet */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-strong);border:1px solid var(--line-strong);margin-bottom:2rem;}
+@media(max-width:700px){.stat-grid{grid-template-columns:repeat(2,1fr);}}
+.stat-box{background:var(--surface);padding:1.5rem 1.25rem;}
+.stat-val{font-family:'Barlow Condensed',sans-serif;font-size:clamp(38px,4vw,52px);font-weight:900;line-height:1;color:var(--text);letter-spacing:-.03em;display:block;}
+.stat-val.o{color:var(--orange);}
+.stat-lbl{font-size:12px;color:var(--text-sec);margin-top:.5rem;line-height:1.35;display:block;}
+
+/* TWO CALLOUT */
+.two-callout{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-strong);border:1px solid var(--line-strong);margin-bottom:2rem;}
+@media(max-width:500px){.two-callout{grid-template-columns:1fr;}}
+.callout-cell{background:var(--surface);padding:1.75rem 1.5rem;}
+.callout-num{font-family:'Barlow Condensed',sans-serif;font-size:clamp(58px,8vw,90px);font-weight:900;line-height:1;color:var(--orange);letter-spacing:-.04em;display:block;margin-bottom:-.15rem;}
+.callout-lbl{font-size:clamp(13px,1.2vw,15px);color:var(--text-sec);line-height:1.5;}
+
+/* ALERT */
+.alert-box{border-left:3px solid var(--orange);padding:1.1rem 1.4rem;background:var(--orange-bg);margin-bottom:2rem;}
+.alert-box p{font-size:clamp(13px,1.3vw,15px);line-height:1.7;color:var(--text);}
+.alert-box p strong{font-weight:600;color:var(--orange);}
+
+/* BARS */
+.bar-section{margin-bottom:2rem;}
+.bar-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.bar-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-sec);width:90px;flex-shrink:0;}
+.bar-track{flex:1;height:32px;background:var(--line);overflow:hidden;}
+.bar-fill{height:100%;background:var(--orange);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;}
+.bar-fill.dim{background:var(--text-ter);}
+.bar-num{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;}
+.bar-extra{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--text-ter);width:80px;text-align:right;flex-shrink:0;}
+
+/* CHARTS */
+.legend-row{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:1rem;font-size:13px;color:var(--text-sec);}
+.legend-item{display:flex;align-items:center;gap:7px;}
+.legend-sq{width:11px;height:11px;border-radius:2px;flex-shrink:0;}
+.chart-wrap{position:relative;width:100%;height:240px;margin-bottom:1.5rem;}
+.chart-wrap.short{height:200px;}
+
+/* GENRE GRID — 10 cols desktop, 5 tablet */
+.genre-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:2rem;}
+@media(max-width:700px){.genre-grid{grid-template-columns:repeat(5,1fr);}}
+.genre-cell{padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line-strong);background:var(--surface);font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-align:center;line-height:1.2;color:var(--text-ter);}
+.genre-cell.present{border-color:var(--cyan);background:var(--cyan-bg);color:var(--text);}
+.gi{font-size:18px;margin-bottom:5px;display:block;opacity:.28;}
+.genre-cell.present .gi{opacity:1;}
+.absent-badge{font-size:8px;color:var(--orange);font-weight:700;letter-spacing:.05em;margin-top:3px;}
+.present-badge{font-size:8px;color:var(--cyan);font-weight:700;letter-spacing:.05em;margin-top:3px;}
+
+/* TABS */
+.nav-tabs{display:flex;border-bottom:2px solid var(--line-strong);margin-bottom:1.75rem;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.tab-btn{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:10px 16px;border:none;background:transparent;color:var(--text-ter);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:color .15s,border-color .15s;}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.active{color:var(--orange);border-bottom-color:var(--orange);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* SECTION DETAIL — 4 cols */
+.detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-strong);margin-bottom:1.5rem;}
+@media(max-width:600px){.detail-grid{grid-template-columns:repeat(2,1fr);}}
+.detail-cell{background:var(--surface);padding:1.1rem 1rem;}
+.dc-label{font-size:11px;color:var(--text-ter);margin-bottom:4px;}
+.dc-val{font-family:'Barlow Condensed',sans-serif;font-size:clamp(18px,2.2vw,24px);font-weight:700;color:var(--text);}
+.dc-val.red{color:var(--orange);}
+.dc-val.cyan{color:var(--cyan);}
+
+/* TAGS */
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.5rem;}
+.tag{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:4px 10px;border:1px solid var(--line-strong);color:var(--text-sec);}
+.tag.danger{border-color:var(--orange);color:var(--orange);background:var(--orange-bg);}
+.tag.ok{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-bg);}
+
+.find-text{font-size:clamp(13px,1.2vw,14px);line-height:1.65;color:var(--text);margin-bottom:.75rem;padding-bottom:.75rem;border-bottom:1px solid var(--line);}
+.find-text:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.find-text strong{font-weight:600;}
+
+/* OPACITY */
+.opacity-row{margin-bottom:2rem;}
+.opacity-item{display:flex;align-items:flex-start;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);}
+.opacity-item:last-child{border-bottom:none;}
+.o-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.o-dot.red{background:var(--orange);}
+.o-dot.cyan{background:var(--cyan);}
+.o-dot.gray{background:var(--text-ter);}
+.opacity-text{font-size:clamp(13px,1.2vw,14px);line-height:1.6;color:var(--text);}
+.opacity-text strong{font-weight:600;}
+.callout-text{font-size:clamp(13px,1.3vw,15px);font-weight:600;line-height:1.6;color:var(--orange);margin-bottom:2rem;padding:1.1rem 1.4rem;background:var(--orange-bg);border-left:3px solid var(--orange);}
+
+/* HYPOTHESIS */
+.hypo-list{margin-bottom:2rem;}
+.hypo-item{display:flex;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start;}
+.hypo-num{font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,3.5vw,38px);font-weight:900;color:var(--orange);line-height:1;flex-shrink:0;width:42px;}
+.hypo-title{font-size:clamp(13px,1.3vw,15px);font-weight:600;color:var(--text);line-height:1.4;display:block;margin-bottom:5px;}
+.hypo-desc{font-size:clamp(12px,1.1vw,13px);color:var(--text-sec);line-height:1.6;}
+
+/* CONCLUSION */
+.conclusion-box{background:var(--orange);padding:2rem 2rem;margin-bottom:2rem;}
+.conclusion-box p{font-family:'Barlow Condensed',sans-serif;font-size:clamp(22px,2.8vw,30px);font-weight:700;line-height:1.2;color:#fff;letter-spacing:-.01em;}
+.conclusion-box .csub{font-family:'Barlow',sans-serif;font-size:clamp(13px,1.3vw,15px);font-weight:400;color:rgba(255,255,255,.85);margin-top:12px;line-height:1.65;}
+
+/* PROPOSALS — 3 cols desktop, 2 tablet */
+.proposal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-strong);border:1px solid var(--line-strong);margin-bottom:2rem;}
+@media(max-width:700px){.proposal-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:420px){.proposal-grid{grid-template-columns:1fr;}}
+.proposal-card{background:var(--surface);padding:1.4rem 1.2rem;}
+.proposal-card.hl{background:var(--orange-bg);border-left:3px solid var(--orange);}
+.proposal-card.ch{background:var(--cyan-bg);border-left:3px solid var(--cyan);}
+.p-num{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;color:var(--line-strong);line-height:1;margin-bottom:.4rem;opacity:.35;}
+.proposal-card.hl .p-num{color:var(--orange);opacity:.4;}
+.proposal-card.ch .p-num{color:var(--cyan);opacity:.5;}
+.p-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(13px,1.4vw,15px);font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text);margin-bottom:6px;}
+.p-desc{font-size:clamp(11px,1.1vw,12px);line-height:1.6;color:var(--text-sec);}
+
+.footer-note{font-size:11px;color:var(--text-ter);border-top:1px solid var(--line);padding-top:1.2rem;margin-top:1rem;line-height:1.65;}
+</style>
+
+<div class="w">
+<h2 style="position:absolute;left:-9999px">Diagnóstico editorial del impreso Vanguardia, semana 1–7 de marzo de 2026</h2>
+
+<div class="masthead">
+  <span class="tag-label">Diagnóstico editorial · Impreso · Semana del 1–7 de marzo de 2026</span>
+  <h1>El sistema<br>produce.<br><em>Pero no</em><br>diferencia.</h1>
+  <p class="masthead-sub">Un análisis cruzado de cinco secciones del impreso que revela por qué el volumen ya no es suficiente, y por qué el periodismo narrativo no es una opción estética: es la única apuesta que el papel puede ganar.</p>
+</div>
+
+<div class="divider"></div>
+<span class="sec-label">Panorama general</span>
+
+<div class="stat-grid">
+  <div class="stat-box">
+    <span class="stat-val o">813+</span>
+    <span class="stat-lbl">piezas publicadas en una semana (A + Mi Ciudad + Extremo + VMás)</span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-val">3,200+</span>
+    <span class="stat-lbl">piezas mensuales estimadas, sin contar Opinión dominical</span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-val o">110</span>
+    <span class="stat-lbl">boletines institucionales mensuales bajo convenio comercial</span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-val">5</span>
+    <span class="stat-lbl">secciones analizadas. Géneros narrativos encontrados en todas:</span>
+  </div>
+</div>
+
+<div class="two-callout">
+  <div class="callout-cell">
+    <span class="callout-num">0</span>
+    <span class="callout-lbl">reportajes, crónicas o entrevistas como género en cualquier sección del impreso durante la semana analizada</span>
+  </div>
+  <div class="callout-cell">
+    <span class="callout-num">~50%</span>
+    <span class="callout-lbl">del contenido de Mi Ciudad y VMás proviene de fuentes externas: agencia, boletín o convenio institucional</span>
+  </div>
+</div>
+
+<div class="alert-box">
+  <p>El impreso no opera solo como un producto editorial. Es un <strong>sistema híbrido</strong> donde coexisten periodismo, cumplimiento comercial y producción industrial — sin fronteras visibles entre ellos. El síntoma: hay volumen, pero no hay densidad editorial suficiente.</p>
+</div>
+
+<div class="divider"></div>
+<span class="sec-label">Volumen por sección</span>
+
+<div class="bar-section">
+  <div class="bar-row">
+    <span class="bar-name">Sec. A</span>
+    <div class="bar-track"><div class="bar-fill" style="width:100%"><span class="bar-num">440 piezas</span></div></div>
+    <span class="bar-extra">+68 portada</span>
+  </div>
+  <div class="bar-row">
+    <span class="bar-name">Mi Ciudad</span>
+    <div class="bar-track"><div class="bar-fill" style="width:52.5%"><span class="bar-num">231</span></div></div>
+    <span class="bar-extra">~33/día</span>
+  </div>
+  <div class="bar-row">
+    <span class="bar-name">VMás</span>
+    <div class="bar-track"><div class="bar-fill dim" style="width:24.1%"><span class="bar-num">106</span></div></div>
+    <span class="bar-extra">&lt;20 reales</span>
+  </div>
+  <div class="bar-row">
+    <span class="bar-name">Extremo</span>
+    <div class="bar-track"><div class="bar-fill dim" style="width:23.6%"><span class="bar-num">104</span></div></div>
+    <span class="bar-extra">2 personas</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+<span class="sec-label">Contenido propio vs externo estimado</span>
+
+<div class="legend-row">
+  <span class="legend-item"><span class="legend-sq" style="background:var(--orange)"></span>Estimado externo (agencia / boletín)</span>
+  <span class="legend-item"><span class="legend-sq" style="background:#007a5e"></span>Estimado propio</span>
+</div>
+<div class="chart-wrap">
+  <canvas id="origChart" role="img" aria-label="Contenido propio vs externo estimado por sección">Sec A ~50% externo. Mi Ciudad ~57% externo. Extremo ~43% externo. VMás ~50% externo.</canvas>
+</div>
+
+<div class="alert-box">
+  <p>Los artículos de Sección A —el único género con algo de profundidad— provienen <strong>todos de agencias</strong>. La profundidad que existe no se genera internamente. El convenio de 110 boletines mensuales convierte a Mi Ciudad en una <strong>estructura parcialmente diseñada para absorber flujo institucional pagado</strong>, no solo en una sección con exceso de boletines.</p>
+</div>
+
+<div class="divider"></div>
+<span class="sec-label">La deuda de profundidad — géneros ausentes en todo el impreso</span>
+
+<div class="genre-grid">
+  <div class="genre-cell"><span class="gi">📰</span>Reportaje<span class="absent-badge">ausente</span></div>
+  <div class="genre-cell"><span class="gi">✍️</span>Crónica<span class="absent-badge">ausente</span></div>
+  <div class="genre-cell"><span class="gi">🎙️</span>Entrevista<span class="absent-badge">ausente</span></div>
+  <div class="genre-cell"><span class="gi">🔬</span>Crítica<span class="absent-badge">ausente</span></div>
+  <div class="genre-cell"><span class="gi">📝</span>Ensayo<span class="absent-badge">ausente</span></div>
+  <div class="genre-cell present"><span class="gi" style="opacity:1">📋</span>Nota<span class="present-badge">dominante</span></div>
+  <div class="genre-cell present"><span class="gi" style="opacity:1">💬</span>Columna<span class="present-badge">alta</span></div>
+  <div class="genre-cell"><span class="gi">📊</span>Análisis<span class="absent-badge">ausente</span></div>
+  <div class="genre-cell"><span class="gi">👤</span>Perfil<span class="absent-badge">ausente</span></div>
+  <div class="genre-cell"><span class="gi">🗂️</span>Profundidad<span class="absent-badge">ausente</span></div>
+</div>
+
+<div class="alert-box">
+  <p>Esta ausencia es <strong>transversal y total</strong>: no es el problema de una sección ni de una semana. Las cinco secciones muestran el mismo patrón. Apunta a una arquitectura que no protege tiempo, espacio ni incentivos para producir periodismo de profundidad.</p>
+</div>
+
+<div class="divider"></div>
+<span class="sec-label">Análisis por sección</span>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab(event,'secA')">Sección A</button>
+  <button class="tab-btn" onclick="showTab(event,'ciudad')">Mi Ciudad</button>
+  <button class="tab-btn" onclick="showTab(event,'extremo')">Extremo</button>
+  <button class="tab-btn" onclick="showTab(event,'vmas')">VMás</button>
+  <button class="tab-btn" onclick="showTab(event,'opinion')">Opinión</button>
+</div>
+
+<div id="tab-secA" class="tab-panel active">
+  <div class="detail-grid">
+    <div class="detail-cell"><div class="dc-label">Total de piezas</div><div class="dc-val">373</div></div>
+    <div class="detail-cell"><div class="dc-label">Llamados de portada</div><div class="dc-val">68</div></div>
+    <div class="detail-cell"><div class="dc-label">Notas / columnas</div><div class="dc-val">221 / 87</div></div>
+    <div class="detail-cell"><div class="dc-label">Artículos (todos de agencia)</div><div class="dc-val red">11 · 3.4%</div></div>
+  </div>
+  <div class="tag-row">
+    <span class="tag danger">Sin reportaje</span><span class="tag danger">Sin crónica</span>
+    <span class="tag danger">Patrocinado sin señalizar</span><span class="tag danger">Agenda externa domina</span>
+    <span class="tag danger">Taxonomía inconsistente</span><span class="tag ok">Voces reconocibles</span>
+  </div>
+  <p class="find-text">La sección más voluminosa opera como un <strong>canal de flujo</strong>: noticia + opinión seriada. Las 87 columnas semanales construyen identidad de voces, pero consumen el espacio que los géneros narrativos necesitarían. La portada con 68 llamados redistribuye contenido, no lo jerarquiza.</p>
+  <p class="find-text">Lo local no organiza la sección. La agenda nacional e internacional —en gran parte de agencias— es la sección. Los artículos, el único género con algo de peso narrativo, llegan ya procesados desde fuera.</p>
+</div>
+
+<div id="tab-ciudad" class="tab-panel">
+  <div class="detail-grid">
+    <div class="detail-cell"><div class="dc-label">Contenidos totales</div><div class="dc-val">231</div></div>
+    <div class="detail-cell"><div class="dc-label">Personas en el equipo</div><div class="dc-val">18</div></div>
+    <div class="detail-cell"><div class="dc-label">Boletines identificados</div><div class="dc-val red">91</div></div>
+    <div class="detail-cell"><div class="dc-label">Periodismo original estimado</div><div class="dc-val cyan">100–120</div></div>
+  </div>
+  <div class="tag-row">
+    <span class="tag danger">~57% origen externo/institucional</span><span class="tag danger">0 géneros narrativos</span>
+    <span class="tag danger">Boletines sin atribución</span><span class="tag danger">Agenda reactiva</span>
+    <span class="tag ok">Cobertura local existe</span>
+  </div>
+  <p class="find-text">El convenio de 110 boletines mensuales transforma el diagnóstico: <strong>Mi Ciudad no es solo una sección editorial débil</strong> — es una estructura parcialmente diseñada para absorber flujo institucional pagado. La agenda oficial no influye la sección: es una condición de su funcionamiento.</p>
+  <p class="find-text">18 personas producen ~33 piezas diarias. Al descontar boletines, el periodismo original real baja a <strong>14–17 piezas propias por día</strong>. El esfuerzo es alto y real; el diferencial editorial, no.</p>
+</div>
+
+<div id="tab-extremo" class="tab-panel">
+  <div class="detail-grid">
+    <div class="detail-cell"><div class="dc-label">Contenidos totales</div><div class="dc-val">104</div></div>
+    <div class="detail-cell"><div class="dc-label">Personas principales</div><div class="dc-val red">2</div></div>
+    <div class="detail-cell"><div class="dc-label">Sin autoría identificada</div><div class="dc-val red">~30%</div></div>
+    <div class="detail-cell"><div class="dc-label">Géneros distintos a "nota"</div><div class="dc-val red">0</div></div>
+  </div>
+  <div class="tag-row">
+    <span class="tag danger">100% nota, sin variación de género</span><span class="tag danger">36–40 de agencia sin señalarlo</span>
+    <span class="tag danger">Concentración laboral crítica</span><span class="tag danger">+50% fútbol, ciudad sin equipo</span>
+    <span class="tag ok">Diseño visual dinámico</span>
+  </div>
+  <p class="find-text">Extremo tiene el problema de concentración laboral más grave del impreso. Se documenta un caso en que <strong>una persona generó 12 notas, cerró la edición impresa y subió todo a web en un solo día</strong>. Esa presión no permite verificación ni profundidad editorial sostenible.</p>
+  <p class="find-text">El fútbol ocupa más del 50% del contenido en una ciudad sin equipo profesional. La agenda deportiva responde a intereses nacionales, no locales. Lo propio aparece en páginas interiores; lo externo ocupa las portadas.</p>
+</div>
+
+<div id="tab-vmas" class="tab-panel">
+  <div class="detail-grid">
+    <div class="detail-cell"><div class="dc-label">Contenidos totales</div><div class="dc-val">106</div></div>
+    <div class="detail-cell"><div class="dc-label">Piezas editoriales reales/día</div><div class="dc-val red">&lt;20</div></div>
+    <div class="detail-cell"><div class="dc-label">Con indicios de agencia/boletín</div><div class="dc-val red">38 de 76</div></div>
+    <div class="detail-cell"><div class="dc-label">Marcadores locales explícitos</div><div class="dc-val red">7.1%</div></div>
+  </div>
+  <div class="tag-row">
+    <span class="tag danger">Sin crítica, ensayo ni entrevista</span><span class="tag danger">Identidad editorial diluida</span>
+    <span class="tag danger">Saturación en página 2</span><span class="tag ok">Sección más diversa en formatos</span>
+    <span class="tag ok">Franja cultural local existe</span>
+  </div>
+  <p class="find-text">VMás es la sección más heterogénea en formatos, pero la diversidad formal no se traduce en profundidad. El problema no es falta de temas: es <strong>falta de dirección editorial</strong>. Entretenimiento, farándula, bienestar, cultura, servicios y clasificados coexisten sin una hipótesis que los ordene.</p>
+  <p class="find-text">Lo local está presente pero no estratégicamente posicionado. Solo el 7.1% de los contenidos tiene marcadores locales explícitos. La franja cultural —la de mayor calidad— está relegada a interiores sin llamados desde portada.</p>
+</div>
+
+<div id="tab-opinion" class="tab-panel">
+  <div class="detail-grid">
+    <div class="detail-cell"><div class="dc-label">Publicación</div><div class="dc-val" style="font-size:17px">Solo domingos</div></div>
+    <div class="detail-cell"><div class="dc-label">Géneros presentes</div><div class="dc-val">1</div></div>
+    <div class="detail-cell"><div class="dc-label">Debate / contrapunto</div><div class="dc-val red">0</div></div>
+    <div class="detail-cell"><div class="dc-label">Presencia de temas locales</div><div class="dc-val red">Baja</div></div>
+  </div>
+  <div class="tag-row">
+    <span class="tag danger">Sin jerarquía editorial interna</span><span class="tag danger">Sin mecanismos de diálogo</span>
+    <span class="tag danger">Agenda nacional domina</span><span class="tag ok">Alta calidad en los textos</span>
+    <span class="tag ok">Identidad reconocible</span>
+  </div>
+  <p class="find-text">Opinión tiene el mejor contenido del impreso. Pero opera como <strong>acumulación de voces individuales</strong>, no como sistema editorial articulado. No hay contrapunto, no hay jerarquía entre columnas, no hay formatos que rompan la monotonía del texto argumentativo breve.</p>
+  <p class="find-text">Es el espacio con más potencial para compensar las carencias del conjunto y no lo está cumpliendo. Se percibe estable y reconocible, pero también predecible. No funciona como contrapeso del sistema; funciona como reserva de tradición.</p>
+</div>
+
+<div class="divider"></div>
+<span class="sec-label">Opacidad sistémica — lo que no se puede leer</span>
+
+<div class="opacity-row">
+  <div class="opacity-item">
+    <div class="o-dot red"></div>
+    <p class="opacity-text"><strong>Contenido de agencia firmado por editor o reportero</strong> — aparece en Sección A, Mi Ciudad, Extremo y VMás. El lector no puede distinguir periodismo propio de reescritura.</p>
+  </div>
+  <div class="opacity-item">
+    <div class="o-dot cyan"></div>
+    <p class="opacity-text"><strong>Boletines institucionales sin atribución clara</strong> — en Mi Ciudad se firman como notas propias, sin señalar fuente oficial, sin contraste y con tratamiento favorable a la entidad emisora.</p>
+  </div>
+  <div class="opacity-item">
+    <div class="o-dot red"></div>
+    <p class="opacity-text"><strong>Contenido patrocinado sin señalizar</strong> — detectado en Sección A y Extremo. Imita el estilo editorial sin indicar que es publicidad. Riesgo ético y de credibilidad significativo.</p>
+  </div>
+  <div class="opacity-item">
+    <div class="o-dot gray"></div>
+    <p class="opacity-text"><strong>~30% sin autoría identificada en Extremo</strong> — fotonotas, breves, contenido pagado y errores de captura. En VMás, 27 piezas sin identificar. La trazabilidad del contenido es deficiente en todo el sistema.</p>
+  </div>
+  <div class="opacity-item">
+    <div class="o-dot cyan"></div>
+    <p class="opacity-text"><strong>Taxonomía editorial inconsistente en Sección A</strong> — piezas sin categoría asignada, contenidos de agencia mal clasificados, al menos un editorial con características de columna híbrida.</p>
+  </div>
+</div>
+
+<div class="callout-text">Un periódico que no puede auditarse a sí mismo con precisión no puede mejorarse con precisión. La opacidad no es un detalle de etiquetado: es una falla metodológica que impide diagnóstico, corrección y rendición de cuentas.</div>
+
+<div class="divider"></div>
+<span class="sec-label">La trampa de la localidad</span>
+
+<div class="legend-row">
+  <span class="legend-item"><span class="legend-sq" style="background:var(--orange)"></span>Presencia de contenido local estimada por sección</span>
+</div>
+<div class="chart-wrap short">
+  <canvas id="localChart" role="img" aria-label="Presencia de contenido local por sección">Sec A: ~20%. Mi Ciudad: ~40%. Extremo: ~25%. VMás: ~18%. Opinión: ~15%.</canvas>
+</div>
+
+<div class="alert-box">
+  <p>Vanguardia es un periódico regional. Su ventaja competitiva más clara debería ser el territorio. <strong>Pero el periódico no está organizado por su territorio. Está organizado por flujo.</strong> Y el flujo, por definición, viene de fuera. Cuando esa capacidad se diluye, el producto entra a competir en terrenos donde ya no tiene monopolio simbólico.</p>
+</div>
+
+<div class="divider"></div>
+<span class="sec-label">Las cinco hipótesis que explican todo</span>
+
+<div class="hypo-list">
+  <div class="hypo-item">
+    <span class="hypo-num">01</span>
+    <div>
+      <span class="hypo-title">El sistema está diseñado para no dejar huecos, no para producir piezas indispensables.</span>
+      <span class="hypo-desc">El flujo es la solución industrial a un problema editorial no resuelto. Llenar páginas y generar valor son objetivos distintos, y hoy el primero domina al segundo.</span>
+    </div>
+  </div>
+  <div class="hypo-item">
+    <span class="hypo-num">02</span>
+    <div>
+      <span class="hypo-title">La ausencia de géneros narrativos no es accidental. Es estructural.</span>
+      <span class="hypo-desc">No existen tiempos, espacios ni incentivos protegidos para producirlos. Lo que no está en la arquitectura del trabajo no aparece en el papel.</span>
+    </div>
+  </div>
+  <div class="hypo-item">
+    <span class="hypo-num">03</span>
+    <div>
+      <span class="hypo-title">Una parte del impreso no es periodismo: es cumplimiento comercial con formato de nota.</span>
+      <span class="hypo-desc">Eso no es necesariamente un error — puede ser un modelo. Pero si no se nombra y delimita, contamina todo lo demás y erosiona la credibilidad del conjunto.</span>
+    </div>
+  </div>
+  <div class="hypo-item">
+    <span class="hypo-num">04</span>
+    <div>
+      <span class="hypo-title">El periódico regional más importante de Coahuila no está organizado por su territorio.</span>
+      <span class="hypo-desc">Lo local existe, pero no manda. Eso es una contradicción estratégica que ningún rediseño gráfico puede resolver por sí solo.</span>
+    </div>
+  </div>
+  <div class="hypo-item">
+    <span class="hypo-num">05</span>
+    <div>
+      <span class="hypo-title">El contenido narrativo no es una propuesta estética: es la única apuesta que el papel puede ganar.</span>
+      <span class="hypo-desc">El impreso no puede competir por velocidad — perdió esa batalla por diseño. Su razón de existir tiene que estar en otro lugar: jerarquía, profundidad, singularidad, territorio. Hoy, ninguna de esas cosas existe de forma sistemática.</span>
+    </div>
+  </div>
+</div>
+
+<div class="conclusion-box">
+  <p>El problema no es que el equipo no trabaje. Es que el trabajo está organizado para sostener continuidad, no para crear valor diferencial. Mientras más trabaja el sistema para sostenerse, más corre el riesgo de debilitar aquello que podría volverlo imprescindible.</p>
+  <p class="csub">El reto no es producir más. Es lograr que el esfuerzo ya invertido deje de diluirse en flujo y empiece a cristalizar en valor.</p>
+</div>
+
+<div class="divider"></div>
+<span class="sec-label">Propuestas de transformación</span>
+
+<div class="proposal-grid">
+  <div class="proposal-card hl">
+    <div class="p-num">01</div>
+    <div class="p-title">Periodismo narrativo</div>
+    <div class="p-desc">Destinar recursos reales a generar reportajes, crónicas y ensayos. No como experimento: como cuota mínima semanal por sección. Hoy no existe. Es la deuda más urgente.</div>
+  </div>
+  <div class="proposal-card hl">
+    <div class="p-num">02</div>
+    <div class="p-title">Potenciar las portadas</div>
+    <div class="p-desc">La portada debe ser una declaración editorial, no un redistribuidor. Reducir llamados a 6–8, portadas seccionadas por día temático, y el espacio principal para contenido propio irreemplazable.</div>
+  </div>
+  <div class="proposal-card hl">
+    <div class="p-num">03</div>
+    <div class="p-title">Contenidos arrevistados</div>
+    <div class="p-desc">Piezas con tratamiento visual, narrativo y estructural de revista: dobles planas de interiores, secuencias fotográficas, infografías editoriales, textos más largos y mejor maquetados.</div>
+  </div>
+  <div class="proposal-card hl">
+    <div class="p-num">04</div>
+    <div class="p-title">Buscar la coleccionabilidad</div>
+    <div class="p-desc">Producir contenidos que el lector quiera guardar, recortar, compartir. Series numeradas, ediciones especiales, suplementos temáticos que el papel justifique mejor que cualquier pantalla.</div>
+  </div>
+  <div class="proposal-card ch">
+    <div class="p-num">05</div>
+    <div class="p-title">Razonamiento visual</div>
+    <div class="p-desc">Incrementar el uso de infografías, ilustraciones editoriales, mapas y visualizaciones de datos como lenguaje periodístico, no como decoración. El impreso puede pensar visualmente.</div>
+  </div>
+  <div class="proposal-card ch">
+    <div class="p-num">06</div>
+    <div class="p-title">Contenidos híbridos</div>
+    <div class="p-desc">Piezas que mezclen géneros: nota + crónica, entrevista + análisis visual, perfil + contexto histórico. Romper la hegemonía de la nota pura como único formato posible.</div>
+  </div>
+  <div class="proposal-card hl">
+    <div class="p-num">07</div>
+    <div class="p-title">Redescubrir la ciudad</div>
+    <div class="p-desc">Explorar Saltillo y Coahuila a través de lo emotivo y cognitivo: memorias, identidades, tensiones urbanas, personajes anónimos, geografías invisibles. La ciudad como territorio narrativo, no como fuente de declaraciones.</div>
+  </div>
+  <div class="proposal-card">
+    <div class="p-num">08</div>
+    <div class="p-title">Separar las capas</div>
+    <div class="p-desc">Distinguir con claridad qué es periodismo propio, qué es agencia, qué es boletín y qué es contenido comercial. Visible para el lector, útil para el equipo interno.</div>
+  </div>
+  <div class="proposal-card">
+    <div class="p-num">09</div>
+    <div class="p-title">Gobernar los boletines</div>
+    <div class="p-desc">No eliminarlos. Reglas claras sobre etiquetado, ubicación, tratamiento, contraste obligatorio y proporción máxima respecto del contenido periodístico propio.</div>
+  </div>
+  <div class="proposal-card">
+    <div class="p-num">10</div>
+    <div class="p-title">Localidad como régimen</div>
+    <div class="p-desc">No solo como tema. Que todas las secciones se pregunten: ¿qué puede ofrecer Vanguardia desde Saltillo que ningún flujo nacional puede replicar con la misma autoridad?</div>
+  </div>
+</div>
+
+<p class="footer-note">Análisis elaborado a partir de cinco documentos de análisis editorial correspondientes a la semana del 1 al 7 de marzo de 2026. Secciones: A, Mi Ciudad, Extremo, VMás y Opinión Dominical. Los datos cuantitativos provienen de bases CSV y reportes de preanálisis. Las estimaciones de contenido externo son aproximaciones metodológicas basadas en indicios documentados, no conteos exactos. Propuestas 01–07 responden directamente al déficit narrativo y visual identificado.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function showTab(e,id){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  e.target.classList.add('active');
+}
+
+const isDark=window.matchMedia('(prefers-color-scheme:dark)').matches;
+const tickCol=isDark?'#7a7a6a':'#7a7a70';
+const gridCol=isDark?'rgba(240,236,224,0.07)':'rgba(10,10,8,0.07)';
+Chart.defaults.font.family="'Barlow',sans-serif";
+Chart.defaults.color=tickCol;
+
+const sharedScales={
+  x:{stacked:true,grid:{color:gridCol},border:{color:gridCol},ticks:{color:tickCol,font:{size:12}}},
+  y:{stacked:true,max:100,grid:{color:gridCol},border:{color:gridCol},ticks:{color:tickCol,font:{size:11},callback:v=>v+'%'}}
+};
+
+new Chart(document.getElementById('origChart').getContext('2d'),{
+  type:'bar',
+  data:{
+    labels:['Sección A','Mi Ciudad','Extremo','VMás'],
+    datasets:[
+      {label:'Estimado propio',data:[50,43,57,50],backgroundColor:'#007a5e',borderWidth:0},
+      {label:'Estimado externo',data:[50,57,43,50],backgroundColor:'#FF6000',borderWidth:0}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}},scales:sharedScales}
+});
+
+new Chart(document.getElementById('localChart').getContext('2d'),{
+  type:'bar',
+  data:{
+    labels:['Sección A','Mi Ciudad','Extremo','VMás','Opinión'],
+    datasets:[{label:'Contenido local estimado',data:[20,40,25,18,15],backgroundColor:'#FF6000',borderWidth:0}]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'Local: ~'+c.parsed.y+'%'}}},
+    scales:{
+      x:{grid:{display:false},border:{color:gridCol},ticks:{color:tickCol,font:{size:12}}},
+      y:{max:100,grid:{color:gridCol},border:{color:gridCol},ticks:{color:tickCol,font:{size:11},callback:v=>v+'%'}}
+    }
+  }
+});
+</script>
